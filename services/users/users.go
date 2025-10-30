@@ -4,15 +4,10 @@ import (
 	"context"
 	"socio/internals/dto"
 	"socio/models/users"
-	"time"
 )
 
 type User struct {
-	Name      string
-	Email     string
-	Password  string
-	CreatedAt time.Time
-	UpdatedAt time.Time
+	Users *dto.Users
 
 	User *dto.User
 }
@@ -57,5 +52,17 @@ func (u *User) Delete(ctx context.Context) error {
 	if err := m.Get(ctx); err != nil {
 		return err
 	}
+	return nil
+}
+
+func (u *User) GetAll(ctx context.Context) error {
+	m := users.New()
+
+	m.Users = u.Users
+
+	if err := m.GetAll(ctx); err != nil {
+		return err
+	}
+
 	return nil
 }

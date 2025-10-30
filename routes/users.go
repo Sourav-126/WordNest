@@ -1,7 +1,7 @@
 package routes
 
 import (
-	"socio/controllers"
+	controllers "socio/controllers/users"
 
 	"github.com/gofiber/fiber/v2"
 )

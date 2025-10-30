@@ -1,0 +1,24 @@
+package dto
+
+import (
+	"time"
+
+	"github.com/google/uuid"
+)
+
+type FriendCreate struct {
+	UserID   uuid.UUID `json:"user_id" validate:"required"`
+	FriendID uuid.UUID `json:"friend_id" validate:"required"`
+}
+
+type Friends struct {
+	ID        uint       `json:"id"`
+	User_ID   uuid.UUID  `json:"user_id"`
+	Friend_ID uuid.UUID  `json:"frnd_id"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+}
+
+type AllFriends struct {
+	FriendID uuid.UUID `json:"friend_id"`
+}

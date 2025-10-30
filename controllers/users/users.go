@@ -1,4 +1,4 @@
-package controllers
+package users
 
 import (
 	"socio/internals/dto"
@@ -18,16 +18,16 @@ func Add(c *fiber.Ctx) error {
 	if err := c.BodyParser(&user); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON("Incorrect body")
 	}
-	if err := validator.Users(user); err != nil {
+	if err := validator.Payload(user); err != nil {
 		return c.Status(fiber.StatusBadRequest).JSON("Incorrect body")
 
 	}
 
 	us := users.New()
 	us.User = &dto.User{}
-	us.Name = user.Name
-	us.Email = user.Email
-	us.Password = user.Password
+	us.User.Name = user.Name
+	us.User.Email = user.Email
+	us.User.Password = user.Password
 	us.Create(ctx)
 
 	return c.Status(fiber.StatusCreated).JSON(us.User)
